@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Study Planner</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>StudyMate</h1>
+            <p>Your personal study companion</p>
+        </div>
+        <span class="header-icon">📚</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>Welcome, Student! 👋</h2>
+            <p>Plan your studies. Stay consistent. Achieve more.</p>
+        </section>
+
+        <!-- Dashboard statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p>{{TOTAL}}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p>{{COMPLETED}}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p>{{PENDING}}</p>
+            </div>
+
+        </section>
+
+        <!-- Progress section -->
+        <section class="progress-section">
+            <h2>Study Progress</h2>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{PROGRESS}}%">
+                </div>
+            </div>
+
+            <p>{{PROGRESS}}% completed</p>
+        </section>
+
+        <!-- Add task form -->
+        <section class="form-section">
+
+            <h2>Add Study Task</h2>
+
+            <form action="/add" method="POST">
+
+                <label>Subject</label>
+                <input type="text" name="subject" placeholder="Example: Python" maxlength="60" required>
+
+                <label>Topic</label>
+                <input type="text" name="topic" placeholder="Example: Functions" maxlength="100" required>
+
+                <label>Study Date</label>
+                <input type="date" name="date" required>
+
+                <label>Priority</label>
+                <select name="priority">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                </select>
+
+                <label>Estimated Study Hours</label>
+                <input type="number" name="hours" min="0.1" max="24" step="0.1" value="1" required>
+
+                <button type="submit" class="add-button">
+                    + Add Task
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Task list -->
+        <section class="tasks-section">
+
+            <h2>My Study Tasks</h2>
+
+            <div class="task-list">
+                {{TASKS}}
+            </div>
+
+            <p class="empty-message">
+                If no tasks appear, add your first study task above!
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>StudyMate | Stay Focused. Keep Learning. 🚀</p>
+    </footer>
+
+</body>
+
+</html>
